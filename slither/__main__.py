@@ -15,6 +15,7 @@ from typing import Any
 from collections.abc import Sequence
 
 from crytic_compile import cryticparser, CryticCompile, compile_all, is_supported
+from crytic_compile.platform.exceptions import InvalidCompilation
 from crytic_compile.platform.etherscan import SUPPORTED_NETWORK
 from crytic_compile.platform.standard import generate_standard_export
 
@@ -990,6 +991,11 @@ def main_impl(
                 len(detector_classes),
                 len(results_detectors),
             )
+
+    except InvalidCompilation as invalid_compilation:
+        output_error = str(invalid_compilation)
+        logging.error("Compilation error:")
+        logging.error("%s", output_error)
 
     except SlitherException as slither_exception:
         output_error = str(slither_exception)
